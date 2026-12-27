@@ -201,6 +201,8 @@ pub struct App {
     reached: Vec<isize>,
     /// The screen where the pointer called the bar back.
     pub revealed: Option<isize>,
+    /// Since when the pointer has been away from the bar it called.
+    left: Option<Instant>,
     pub game: bool,
     visible: bool,
     /// The player whose sound moves the bars.
@@ -310,6 +312,7 @@ impl App {
             covered: vec![],
             reached: vec![],
             revealed: None,
+            left: None,
             game: false,
             visible: true,
             listening: None,
@@ -620,6 +623,7 @@ impl App {
             Tick::Reveal => {
                 if let Some(s) = self.screens.iter().find(|s| s.side != Side::Here && !self.covered.contains(&s.m.id) && self.at_edge(s)) {
                     self.revealed = Some(s.m.id);
+                    self.left = None;
                     self.look_around();
                 }
             }
@@ -1482,10 +1486,14 @@ impl App {
             self.dirty |= topic::CLOCK;
         }
         if let Some(m) = self.revealed {
-            // Shown by the pointer at the edge; hidden again once the pointer is elsewhere.
-            let near = !covered.contains(&m) && self.screens.iter().any(|s| s.m.id == m && self.near(s));
+            // Shown by the pointer at the edge; hidden again a while after the pointer has gone elsewhere,
+            // or at once under something that is full screen.
+            let full = covered.contains(&m);
+            let near = !full && self.screens.iter().any(|s| s.m.id == m && self.near(s));
             let busy = self.shown.panel.is_some() || self.shown.menu.is_some() || !matches!(self.grab, crate::input::Grab::None) || self.in_tray_menu();
-            if !near && !busy {
+            let held = near || busy;
+            let linger = Duration::from_secs(self.st.cfg.bar.hide_delay.into());
+            if full && !busy || !crate::overlay::stays(held, &mut self.left, linger, Instant::now()) {
                 self.revealed = None;
             } else {
                 self.after(Tick::Look, 400);
@@ -1509,6 +1517,7 @@ impl App {
             // It does not leave from under the pointer, except for something that is full screen.
             if away && !full && s.side == Side::Here && self.revealed.is_none() && self.near(s) {
                 self.revealed = Some(id);
+                self.left = None;
                 self.after(Tick::Look, 400);
             }
             let s = &self.screens[n];

@@ -107,6 +107,16 @@ impl Side {
     }
 }
 
+/// Is the called bar still wanted? `left` remembers since when nothing has held it here, and `linger`
+/// is how long it stays after that.
+pub fn stays(held: bool, left: &mut Option<Instant>, linger: Duration, now: Instant) -> bool {
+    if held {
+        *left = None;
+        return true;
+    }
+    now.duration_since(*left.get_or_insert(now)) < linger
+}
+
 #[derive(Default, Clone)]
 pub struct Shown {
     pub panel: Option<Panel>,
@@ -997,6 +1007,22 @@ mod tests {
             assert_eq!(grows_from(&st, &What::Quick(Quick::Main)), (!floating).then_some(Island::Status));
             assert_eq!(grows_from(&st, &What::Widget(Island::Github)), None);
         }
+    }
+    #[test]
+    fn the_bar_that_was_called_stays_a_while() {
+        let (t0, s) = (Instant::now(), Duration::from_secs(1));
+        let (mut left, linger) = (None, s * 5);
+        assert!(stays(true, &mut left, linger, t0));
+        assert!(stays(false, &mut left, linger, t0 + s), "the pointer has only just left");
+        assert!(stays(false, &mut left, linger, t0 + s * 5));
+        assert!(!stays(false, &mut left, linger, t0 + s * 6), "five seconds after it left");
+        // Coming back starts the count over.
+        assert!(stays(true, &mut left, linger, t0 + s * 7));
+        assert!(stays(false, &mut left, linger, t0 + s * 20));
+        assert!(stays(false, &mut left, linger, t0 + s * 24));
+        assert!(!stays(false, &mut left, linger, t0 + s * 25));
+        // With no time to linger it leaves at once.
+        assert!(!stays(false, &mut None, Duration::ZERO, t0));
     }
     #[test]
     fn the_bar_leaves_only_when_nobody_needs_it() {

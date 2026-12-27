@@ -126,6 +126,7 @@ pub enum Slide {
     Seek,
     Tint,
     IconSize,
+    HideDelay,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

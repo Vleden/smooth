@@ -297,6 +297,7 @@ Only its own = Только свои
 Floating panels = Плавающие панели
 Open panels without moving the icons on the bar = Открывать панели без сдвига значков
 Hide by itself = Скрывать автоматически
+Stays after the pointer leaves = Остаётся после ухода указателя
 Touch the screen edge to bring it back = Коснитесь края экрана, чтобы вернуть
 Never = Никогда
 When in the way = Когда мешает

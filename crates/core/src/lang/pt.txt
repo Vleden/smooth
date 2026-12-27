@@ -301,6 +301,7 @@ Only its own = Só os da tela
 Floating panels = Painéis flutuantes
 Open panels without moving the icons on the bar = Abre os painéis sem mover os ícones da barra
 Hide by itself = Ocultar sozinha
+Stays after the pointer leaves = Fica depois que o ponteiro sai
 Touch the screen edge to bring it back = Toque na borda para trazê-la de volta
 Never = Nunca
 When in the way = Quando atrapalha

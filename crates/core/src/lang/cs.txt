@@ -298,6 +298,7 @@ Only its own = Pouze vlastní
 Floating panels = Plovoucí panely
 Open panels without moving the icons on the bar = Otevírat panely bez posouvání ikon na liště
 Hide by itself = Skrývat automaticky
+Stays after the pointer leaves = Zůstane po odjetí ukazatele
 Touch the screen edge to bring it back = Dotkněte se okraje obrazovky, aby se vrátila
 Never = Nikdy
 When in the way = Když překáží

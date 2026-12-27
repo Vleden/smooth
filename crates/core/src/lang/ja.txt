@@ -300,6 +300,7 @@ Only its own = その画面のものだけ
 Floating panels = フローティングパネル
 Open panels without moving the icons on the bar = バーのアイコンを動かさずにパネルを開く
 Hide by itself = 自動的に隠す
+Stays after the pointer leaves = ポインターが離れた後も表示する時間
 Touch the screen edge to bring it back = 画面の端に触れると戻ります
 Never = しない
 When in the way = 重なるとき

@@ -298,6 +298,7 @@ Only its own = Nur die eigenen
 Floating panels = Schwebende Bereiche
 Open panels without moving the icons on the bar = Bereiche öffnen, ohne die Symbole in der Leiste zu verschieben
 Hide by itself = Automatisch ausblenden
+Stays after the pointer leaves = Bleibt, nachdem der Zeiger weg ist
 Touch the screen edge to bring it back = Bildschirmrand berühren, um sie einzublenden
 Never = Nie
 When in the way = Wenn im Weg

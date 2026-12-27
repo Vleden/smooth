@@ -350,6 +350,10 @@ pub fn long_date(d: crate::date::Date) -> String {
 pub fn span(secs: i64) -> String {
     duration_units(crate::date::span(secs))
 }
+/// Always in seconds, also when there are none.
+pub fn seconds(n: u32) -> String {
+    duration_units(format!("{n}s"))
+}
 pub fn exact(secs: i64) -> String {
     duration_units(crate::date::exact(secs))
 }

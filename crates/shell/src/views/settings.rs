@@ -254,6 +254,15 @@ fn rows(l: &mut List, p: Page) {
                 tr("Touch the screen edge to bring it back"),
                 picks!(cfg.bar.hide, bar.hide; tr("Never") => Hide::Never, tr("When in the way") => Hide::Covered, tr("Always") => Hide::Always),
             );
+            if cfg.bar.hide != Hide::Never {
+                if let Some(q) = l.row(tr("Stays after the pointer leaves"), "", 250.0) {
+                    let delay = cfg.bar.hide_delay;
+                    let slider = rect(q.right() - 198.0, q.cy() - 14.0, 132.0, 28.0);
+                    l.ui.slider(slider, delay as f32 / Bar::HIDE_DELAY_MAX as f32, None, tr("Stays after the pointer leaves"), Slide::HideDelay);
+                    let color = l.ui.c.text;
+                    l.ui.right(&smooth_core::i18n::seconds(delay), rect(q.right() - 58.0, q.y, 58.0, q.h), 12.5, 400, color);
+                }
+            }
             match cfg.bar.hide {
                 Hide::Never => l.toggle(tr("Keep space for the bar"), tr("Maximised windows end above it"), cfg.bar.reserve_space, |c| c.bar.reserve_space ^= true),
                 Hide::Covered => l.note(tr("The bar leaves while a window reaches it. The pill still comes out for notifications, codes and the volume.")),
